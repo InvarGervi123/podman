@@ -15,7 +15,7 @@
 
 ![Tests](https://img.shields.io/badge/Local_Tests-1%2F1_Passed-success?style=flat-square)
 ![DCO](https://img.shields.io/badge/DCO-Signed-success?style=flat-square)
-![Status](https://img.shields.io/badge/Upstream-Pending-orange?style=flat-square)
+![Status](https://img.shields.io/badge/Upstream-Not_Submitted-orange?style=flat-square)
 
 </div>
 
@@ -38,7 +38,7 @@ flowchart LR
     B --> C[Manual Validation]
     C --> D[Regression Test]
     D --> E[Local Validation]
-    E --> F[Upstream Review Pending]
+    E --> F[Upstream Submission Pending]
 
     style A fill:#CC0000,color:#fff
     style B fill:#892CA0,color:#fff
@@ -74,7 +74,7 @@ flowchart TD
 | Test Result | 1/1 Passed |
 | Lines Added | 23 |
 | Domain | Storage Reliability |
-| Upstream Status | Pending |
+| Upstream Status | Not submitted |
 
 ## Technology Stack
 
