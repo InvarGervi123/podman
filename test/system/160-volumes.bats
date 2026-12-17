@@ -503,6 +503,29 @@ EOF
     is "$output" "0:0" "w/o keep-id: stat(file in container) == root"
 }
 
+@test "podman bind volume preserves data after recreation" {
+    local myvoldir
+    myvoldir=$(mktemp -d "$PODMAN_TMPDIR/volume_XXXXXX")
+    local volname="myvol$(random_string)"
+
+    echo "persistent-data" > "$myvoldir/testfile"
+
+    run_podman volume create -o type=bind -o device="$myvoldir" -o nocopy "$volname"
+
+    run_podman run --rm -v "$volname:/vol:z" $IMAGE cat /vol/testfile
+    is "$output" "persistent-data" "original data exists"
+
+    run_podman volume rm "$volname"
+
+    run_podman volume create -o type=bind -o device="$myvoldir" -o nocopy "$volname"
+
+    run_podman run --rm -v "$volname:/vol:z" $IMAGE cat /vol/testfile
+    is "$output" "persistent-data" "data survives volume recreation"
+
+    run_podman volume rm "$volname"
+    rm -r -- "$myvoldir"
+}
+
 @test "podman volume type=tmpfs" {
     myvolume=myvol$(random_string)
     run_podman volume create -o type=tmpfs -o o=size=2M -o device=tmpfs $myvolume
