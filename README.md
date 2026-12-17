@@ -1,6 +1,6 @@
  <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:CC0000,100:892CA0&height=220&section=header&text=Podman&fontSize=65&fontColor=FFFFFF&desc=Container%20Storage%20%26%20Reliability&descAlignY=75" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:CC0000,100:892CA0&height=180&section=header&text=Podman&fontSize=60&fontColor=FFFFFF" width="100%"/>
 
 <img src="https://raw.githubusercontent.com/containers/container-libs/main/common/logos/podman-logo-full-vert.png" width="170"/>
 
